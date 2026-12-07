@@ -21,10 +21,10 @@ const plugin: BackstagePlugin = {
   // บุ๊กมาร์กเดิม · legacy bookmark
   redirects: [{ from: '/ai-providers', to: '/purchase-request-ai-providers' }],
   nav: [
-    { path: '/purchase-request-ai-providers', labelKey: 'nav.aiProvidersShort', icon: Sparkles, permission: 'ai_provider.read', groupKey: 'navGroup.ai', feature: 'ai_providers' },
+    { path: '/purchase-request-ai-providers', labelKey: 'nav.aiProvidersShort', icon: Sparkles, permission: 'ai_provider.read', groupKey: 'navGroup.ai', feature: 'ai_providers', order: 10 },
   ],
   features: [
-    { key: 'ai_providers', labelKey: 'nav.aiProviders', groupKey: 'navGroup.ai', defaultState: 'active' },
+    { key: 'ai_providers', labelKey: 'nav.aiProviders', groupKey: 'navGroup.ai', defaultState: 'active', order: 10 },
   ],
 };
 
