@@ -1,4 +1,4 @@
-# backstage-plugin-ai-providers
+# carmen-backstage-plugin-ai-providers
 
 AI Providers plugin for [Carmen Blue Backstage](https://github.com/CarmenSoftware-organization/carmen-backstage).
 
@@ -8,7 +8,7 @@ registers `plugin.ts` in `src/plugins/registry.ts`.
 ## Install in the host
 
 ```bash
-git submodule add https://github.com/CarmenSoftware-organization/backstage-plugin-ai-providers.git src/plugins/aiProviders
+git submodule add https://github.com/CarmenSoftware-organization/carmen-backstage-plugin-ai-providers.git src/plugins/aiProviders
 ```
 
 The mount path must be exactly `src/plugins/aiProviders`: the plugin imports core
