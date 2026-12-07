@@ -3,13 +3,13 @@ import { Sparkles } from 'lucide-react';
 import type { BackstagePlugin } from '../types';
 
 /**
- * AI Providers plugin — ถอดออกได้โดยลบบรรทัดใน `src/plugins/registry.ts` · ปิดชั่วคราวได้ที่ /backstage/features
- * Uninstall: drop it from `src/plugins/registry.ts`. Deactivate: /backstage/features.
+ * AI Purchase Request Price Finder plugin — ถอด/ปิดได้ที่ /backstage/plugins · ปิดทีละฟีเจอร์ได้ที่ /backstage/features
+ * Uninstall or turn off: /backstage/plugins. Per feature: /backstage/features.
  */
 const plugin: BackstagePlugin = {
   id: 'ai_providers',
-  name: 'AI Providers',
-  version: '1.0.0',
+  name: 'AI Purchase Request Price Finder',
+  version: '1.0.1',
   routes: [
     {
       path: '/purchase-request-ai-providers',
