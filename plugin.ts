@@ -7,24 +7,27 @@ import type { BackstagePlugin } from '../types';
  * Uninstall or turn off: /backstage/plugins. Per feature: /backstage/features.
  */
 const plugin: BackstagePlugin = {
-  id: 'ai_providers',
+  id: 'ai_purchase_request_price_finder',
   name: 'AI Purchase Request Price Finder',
-  version: '1.0.1',
+  version: '2.0.0',
   routes: [
     {
-      path: '/purchase-request-ai-providers',
+      path: '/ai-purchase-request-price-finder',
       component: lazy(() => import('./pages/AiProviderManagement')),
-      requiredPermission: 'ai_provider.read',
-      feature: 'ai_providers',
+      requiredPermission: 'ai_purchase_request_price_finder.read',
+      feature: 'ai_purchase_request_price_finder',
     },
   ],
-  // บุ๊กมาร์กเดิม · legacy bookmark
-  redirects: [{ from: '/ai-providers', to: '/purchase-request-ai-providers' }],
+  // บุ๊กมาร์กเดิม · legacy bookmarks
+  redirects: [
+    { from: '/purchase-request-ai-providers', to: '/ai-purchase-request-price-finder' },
+    { from: '/ai-providers', to: '/ai-purchase-request-price-finder' },
+  ],
   nav: [
-    { path: '/purchase-request-ai-providers', labelKey: 'nav.aiProvidersShort', icon: Sparkles, permission: 'ai_provider.read', groupKey: 'navGroup.ai', feature: 'ai_providers', order: 10 },
+    { path: '/ai-purchase-request-price-finder', labelKey: 'nav.aiProvidersShort', icon: Sparkles, permission: 'ai_purchase_request_price_finder.read', groupKey: 'navGroup.ai', feature: 'ai_purchase_request_price_finder', order: 10 },
   ],
   features: [
-    { key: 'ai_providers', labelKey: 'nav.aiProviders', groupKey: 'navGroup.ai', defaultState: 'active', order: 10 },
+    { key: 'ai_purchase_request_price_finder', labelKey: 'nav.aiProviders', groupKey: 'navGroup.ai', defaultState: 'active', order: 10 },
   ],
 };
 

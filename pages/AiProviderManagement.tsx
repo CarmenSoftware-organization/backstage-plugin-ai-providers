@@ -68,7 +68,7 @@ export default function AiProviderManagement() {
           title={t('nav.aiProviders')}
           subtitle={t('pages.aiProviders.subtitle')}
           actions={
-            <Can permission="ai_provider.create" clusterId={BACKSTAGE_SCOPED_RECORD}>
+            <Can permission="ai_purchase_request_price_finder.create" clusterId={BACKSTAGE_SCOPED_RECORD}>
               <Button onClick={() => setEditing('new')}>
                 <Plus className="mr-2 h-4 w-4" />
                 {t('pages.aiProviders.add')}
@@ -159,7 +159,7 @@ export default function AiProviderManagement() {
                           <td className="hidden px-4 py-3 text-right tabular-nums text-muted-foreground md:table-cell">{row.sort_order}</td>
                           <td className="px-4 py-2">
                             <div className="flex justify-end gap-1">
-                              <Can permission="ai_provider.update" clusterId={BACKSTAGE_SCOPED_RECORD}>
+                              <Can permission="ai_purchase_request_price_finder.update" clusterId={BACKSTAGE_SCOPED_RECORD}>
                                 <Button
                                   variant="ghost" size="icon" disabled={loading}
                                   aria-label={t('common.action.edit')}
@@ -168,7 +168,7 @@ export default function AiProviderManagement() {
                                   <Pencil className="h-4 w-4" />
                                 </Button>
                               </Can>
-                              <Can permission="ai_provider.delete" clusterId={BACKSTAGE_SCOPED_RECORD}>
+                              <Can permission="ai_purchase_request_price_finder.delete" clusterId={BACKSTAGE_SCOPED_RECORD}>
                                 <Button
                                   variant="ghost" size="icon" disabled={loading}
                                   aria-label={t('common.action.delete')}

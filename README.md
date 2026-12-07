@@ -10,7 +10,7 @@ Works like a WordPress plugin: production Backstage installs it from a signed `.
 From the host checkout: bump `version` in `plugin.ts`, push this repo, then
 
 ```bash
-bun run plugin:pack aiProviders     # → dist/plugins/carmen-backstage-plugin-ai-purchase-request-price-finder-<version>.zip (signed)
+bun run plugin:pack aiPurchaseRequestPriceFinder     # → dist/plugins/carmen-backstage-plugin-ai-purchase-request-price-finder-<version>.zip (signed)
 ```
 
 Upload the zip on **/backstage/plugins** as a super admin, turn it on, and reload.
@@ -18,21 +18,26 @@ Upload the zip on **/backstage/plugins** as a super admin, turn it on, and reloa
 ## Develop in the host (submodule)
 
 ```bash
-git submodule add https://github.com/CarmenSoftware-organization/carmen-backstage-plugin-ai-purchase-request-price-finder.git src/plugins/aiProviders
+git submodule add https://github.com/CarmenSoftware-organization/carmen-backstage-plugin-ai-purchase-request-price-finder.git src/plugins/aiPurchaseRequestPriceFinder
 ```
 
-The mount path must be exactly `src/plugins/aiProviders`: the plugin imports core
+The mount path must be exactly `src/plugins/aiPurchaseRequestPriceFinder`: the plugin imports core
 (`components/`, `hooks/`, `utils/`, `services/api`, `i18n`) by relative path from there.
 
 Then register it in the host's `src/plugins/bundled.ts` (and its `i18n` in `bundledCatalogs.ts`, if it has one).
 
 ## Routes
 
-- `/purchase-request-ai-providers`
+- `/ai-purchase-request-price-finder`
+- Redirects from the old paths `/purchase-request-ai-providers` and `/ai-providers`
 
 ## Feature flags
 
-`ai_providers` — switch at `/backstage/features` (`active` / `inactive` / `hide`).
+`ai_purchase_request_price_finder` — switch at `/backstage/features` (`active` / `inactive` / `hide`).
+
+## Permission
+
+`ai_purchase_request_price_finder.read` / `.create` / `.update` / `.delete` (backend resource; was `ai_provider` before 2.0.0).
 
 ## Build, test
 
