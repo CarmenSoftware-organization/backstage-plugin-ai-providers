@@ -21,8 +21,9 @@ Upload the zip on **/backstage/plugins** as a super admin, turn it on, and reloa
 git submodule add https://github.com/CarmenSoftware-organization/carmen-backstage-plugin-ai-purchase-request-price-finder.git src/plugins/aiPurchaseRequestPriceFinder
 ```
 
-The mount path must be exactly `src/plugins/aiPurchaseRequestPriceFinder`: the plugin imports core
-(`components/`, `hooks/`, `utils/`, `services/api`, `i18n`) by relative path from there.
+The plugin imports the host only through `@carmen/backstage-plugin-sdk` (`/ui`, `/hooks`, `/api`,
+`/utils`, `/types`), which the host maps to its `src/sdk/` — see the host's `docs/plugin-sdk.md`.
+Keep the mount path `src/plugins/aiPurchaseRequestPriceFinder` (the host's `.gitmodules` and `bundled.ts` use it).
 
 Then register it in the host's `src/plugins/bundled.ts` (and its `i18n` in `bundledCatalogs.ts`, if it has one).
 
