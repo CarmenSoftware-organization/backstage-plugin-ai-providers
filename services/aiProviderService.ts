@@ -1,5 +1,5 @@
-import api from '../../../services/api';
-import type { AiProvider, AiProviderInput } from '../../../types';
+import { api } from '@carmen/backstage-plugin-sdk/api';
+import type { AiProvider, AiProviderInput } from '@carmen/backstage-plugin-sdk/types';
 
 const BASE = '/api-system/ai-providers';
 // gateway ห่อ envelope { data } — ตาม src/services/CLAUDE.md

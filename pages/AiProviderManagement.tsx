@@ -1,20 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { ClipboardCopy, Link2, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
-import Can from '../../../components/Can';
-import { ListEmptyState } from '../../../components/ListEmptyState';
-import { TableSkeleton } from '../../../components/TableSkeleton';
-import { Button } from '../../../components/ui/button';
-import { Badge } from '../../../components/ui/badge';
-import { Card, CardContent } from '../../../components/ui/card';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
+import {
+  Layout,
+  PageHeader,
+  Can,
+  ListEmptyState,
+  TableSkeleton,
+  Button,
+  Badge,
+  Card,
+  CardContent,
+  ConfirmDialog,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { getErrorDetail, BACKSTAGE_SCOPED_RECORD } from '@carmen/backstage-plugin-sdk/utils';
+import type { AiProvider } from '@carmen/backstage-plugin-sdk/types';
 import aiProviderService from '../services/aiProviderService';
-import { getErrorDetail } from '../../../utils/errorParser';
-import { BACKSTAGE_SCOPED_RECORD } from '../../../utils/permissions';
-import { useI18n } from '../../../hooks/useI18n';
-import type { AiProvider } from '../../../types';
 import { ProviderIconMark } from '../components/icons/ProviderIcons';
 import AiProviderEditDialog from './aiProviders/AiProviderEditDialog';
 

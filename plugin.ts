@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import { Sparkles } from 'lucide-react';
-import type { BackstagePlugin } from '../types';
+import type { BackstagePlugin } from '@carmen/backstage-plugin-sdk';
 
 /**
  * AI Purchase Request Price Finder plugin — ถอด/ปิดได้ที่ /backstage/plugins · ปิดทีละฟีเจอร์ได้ที่ /backstage/features
@@ -9,7 +9,7 @@ import type { BackstagePlugin } from '../types';
 const plugin: BackstagePlugin = {
   id: 'ai_purchase_request_price_finder',
   name: 'AI Purchase Request Price Finder',
-  version: '2.0.0',
+  version: '2.0.1',
   routes: [
     {
       path: '/ai-purchase-request-price-finder',

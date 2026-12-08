@@ -2,19 +2,32 @@ import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2 } from 'lucide-react';
 import aiProviderService from '../../services/aiProviderService';
-import { getErrorDetail } from '../../../../utils/errorParser';
-import { isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
-import { useI18n } from '../../../../hooks/useI18n';
-import { cn } from '../../../../lib/utils';
-import { Button } from '../../../../components/ui/button';
-import { Badge } from '../../../../components/ui/badge';
-import { Input } from '../../../../components/ui/input';
-import { Label } from '../../../../components/ui/label';
-import { Textarea } from '../../../../components/ui/textarea';
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '../../../../components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../../components/ui/select';
+import {
+  Button,
+  Badge,
+  Input,
+  Label,
+  Textarea,
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  getErrorDetail,
+  isVersionConflict,
+  notifyVersionConflict,
+  cn,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { AiProvider } from '@carmen/backstage-plugin-sdk/types';
 import { ProviderIconMark } from '../../components/icons/ProviderIcons';
-import type { AiProvider } from '../../../../types';
 
 const CODE_RE = /^[a-z0-9][a-z0-9_-]{1,49}$/;
 const ICON_KEYS = ['claude', 'chatgpt', 'gemini', 'deepseek', 'grok', 'google'] as const;
